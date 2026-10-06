@@ -21,7 +21,7 @@ natives = { group = "com.nukkitx", name = "natives", version = "1.0.3" }
 math = { group = "org.cloudburstmc.math", name = "immutable", version = "2.0-20220327.162752-1" }
 nbt = { group = "org.cloudburstmc", name = "nbt", version = "3.1.0.Final" }
 
-snappy = { group = "io.airlift", name = "aircompressor", version = "0.27" }
+snappy = { group = "io.airlift", name = "aircompressor", version = "2.0.3" }
 
 junit = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit" }
 junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher", version = "1.9.2" }
