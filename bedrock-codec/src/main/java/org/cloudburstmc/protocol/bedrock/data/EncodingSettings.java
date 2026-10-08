@@ -26,6 +26,7 @@ public class EncodingSettings {
             .maxGeometryDataSize(1024 * 512)
             .maxItemStackTagLength(64)
             .maxInventoryActionsOrRequests(100)
+            .maxCraftResults(16) // vanilla recipes have at most 2
             .build();
 
     /**
@@ -42,6 +43,7 @@ public class EncodingSettings {
             .maxGeometryDataSize(1024 * 512)
             .maxItemStackTagLength(64)
             .maxInventoryActionsOrRequests(100)
+            .maxCraftResults(16)
             .build();
 
     /**
@@ -58,6 +60,7 @@ public class EncodingSettings {
             .maxGeometryDataSize(1024 * 256)
             .maxItemStackTagLength(64)
             .maxInventoryActionsOrRequests(100)
+            .maxCraftResults(16)
             .build();
 
     /**
@@ -75,6 +78,7 @@ public class EncodingSettings {
             .maxItemStackTagLength(-1)
             .maxGeometryDataSize(-1)
             .maxInventoryActionsOrRequests(-1)
+            .maxCraftResults(-1)
             .build();
 
     /**
@@ -109,4 +113,8 @@ public class EncodingSettings {
      * The max inventory actions or requests.
      */
     private final int maxInventoryActionsOrRequests;
+    /**
+     * The max number of result items in a deprecated craft results action.
+     */
+    private final int maxCraftResults;
 }
