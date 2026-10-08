@@ -22,7 +22,7 @@ public class PartyChangedSerializer_v975 implements BedrockPacketSerializer<Part
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, PartyChangedPacket packet) {
         PartyInfo info = helper.readOptional(buffer, null, (buf, aHelper) ->
-                new PartyInfo(aHelper.readString(buf), buf.readBoolean()));
+                new PartyInfo(aHelper.readStringMaxLen(buf, 49), buf.readBoolean()));
         if (info == null) {
             packet.setPartyId(null);
             packet.setPartyLeader(false);
