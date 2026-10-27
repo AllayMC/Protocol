@@ -83,6 +83,8 @@ public class ServerboundDiagnosticsPacket implements BedrockPacket {
     private final List<WhiskerScopeDataSummary> whiskerScopes = new ArrayList<>();
     /**
      * Mappings from diagnostics category names to the system indices referenced by timing data.
+     * Starting in v2225, this list is encoded as an optional wire field where an empty list is
+     * written as absent ({@code false}).
      *
      * @since v2168
      */
@@ -121,13 +123,15 @@ public class ServerboundDiagnosticsPacket implements BedrockPacket {
         private long timeInNs;
         private int percentOfTotal;
         /**
-         * The entity position reported with this timing entry.
+         * The entity position reported with this timing entry. Starting in v2225, this field is
+         * optional on the wire and may be {@code null} when absent.
          *
          * @since v2192
          */
         private org.cloudburstmc.math.vector.Vector3f position;
         /**
-         * The identifier of the dimension containing the entity.
+         * The identifier of the dimension containing the entity. Starting in v2225, this field is
+         * optional on the wire and may be {@code null} when absent.
          *
          * @since v2192
          */

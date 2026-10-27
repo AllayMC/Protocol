@@ -9,6 +9,8 @@ import org.cloudburstmc.protocol.bedrock.data.diagnostics.WhiskerScopeDataSummar
 import org.cloudburstmc.protocol.bedrock.packet.ServerboundDiagnosticsPacket;
 import org.cloudburstmc.protocol.bedrock.util.TypeMap;
 
+import java.util.List;
+
 public class ServerboundDiagnosticsSerializer_v2168 extends ServerboundDiagnosticsSerializer_v975 { // 975 intentional, system before whisker
 
     public ServerboundDiagnosticsSerializer_v2168(TypeMap<MemoryCategoryCounter.Category> memoryCategoryTypes) {
@@ -19,10 +21,7 @@ public class ServerboundDiagnosticsSerializer_v2168 extends ServerboundDiagnosti
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, ServerboundDiagnosticsPacket packet) {
         super.serialize(buffer, helper, packet);
 
-        helper.writeArray(buffer, packet.getSystemCategories(), ((buf, h, info) -> {
-            helper.writeString(buf, info.categoryName());
-            buf.writeLongLE(info.systemIndex());
-        }));
+        this.writeSystemCategories(buffer, helper, packet.getSystemCategories());
 
         helper.writeArray(buffer, packet.getWhiskerScopes(), ((buf, h, info) -> {
             helper.writeString(buf, info.label());
@@ -37,10 +36,7 @@ public class ServerboundDiagnosticsSerializer_v2168 extends ServerboundDiagnosti
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, ServerboundDiagnosticsPacket packet) {
         super.deserialize(buffer, helper, packet);
 
-        helper.readArray(buffer, packet.getSystemCategories(), (buf, h) ->
-                new SystemCategory(
-                        helper.readString(buf),
-                        buf.readLongLE()));
+        this.readSystemCategories(buffer, helper, packet.getSystemCategories());
 
         helper.readArray(buffer, packet.getWhiskerScopes(), (buf, h) ->
                 new WhiskerScopeDataSummary(
@@ -48,6 +44,20 @@ public class ServerboundDiagnosticsSerializer_v2168 extends ServerboundDiagnosti
                         helper.readString(buf),
                         buf.readLongLE(),
                         buf.readLongLE(),
+                        buf.readLongLE()));
+    }
+
+    protected void writeSystemCategories(ByteBuf buffer, BedrockCodecHelper helper, List<SystemCategory> categories) {
+        helper.writeArray(buffer, categories, ((buf, h, info) -> {
+            helper.writeString(buf, info.categoryName());
+            buf.writeLongLE(info.systemIndex());
+        }));
+    }
+
+    protected void readSystemCategories(ByteBuf buffer, BedrockCodecHelper helper, List<SystemCategory> categories) {
+        helper.readArray(buffer, categories, (buf, h) ->
+                new SystemCategory(
+                        helper.readString(buf),
                         buf.readLongLE()));
     }
 }
