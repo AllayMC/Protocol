@@ -61,7 +61,11 @@ public enum ContainerType {
     /**
      * @since v2225
      */
-    RESERVED_CONTAINER_TYPE(38);
+    DISC_PRESS(38),
+    /**
+     * @since v2259
+     */
+    VIRTUAL_CONTAINER(39);
 
     public static final ContainerType[] VALUES;
 

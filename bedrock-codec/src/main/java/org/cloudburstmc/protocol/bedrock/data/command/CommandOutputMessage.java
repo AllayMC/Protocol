@@ -11,5 +11,5 @@ package org.cloudburstmc.protocol.bedrock.data.command;
  *                   as the position that a player was teleported to or the effect that was applied to an entity.
  *                   These parameters only apply for the Minecraft built-in command output.
  */
-public record CommandOutputMessage(boolean success, String message, String[] parameters) {
+public record CommandOutputMessage(boolean success, String message, String[] parameters, String rawMessage) {
 }

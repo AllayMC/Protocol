@@ -48,8 +48,12 @@ public class ClientboundPlayAudioContentPacket implements BedrockPacket {
      * @since v2225
      */
     public enum AudioContentPlaybackType {
-        MUSIC("Music"),
-        SOUND("Sound");
+        MUSIC("music"),
+        SOUND("sound"),
+        /**
+         * @since v2259
+         */
+        CONCURRENT_MUSIC("concurrentmusic");
 
         @Getter
         private final String name;
@@ -59,7 +63,12 @@ public class ClientboundPlayAudioContentPacket implements BedrockPacket {
         }
 
         public static AudioContentPlaybackType fromName(String name) {
-            return name.equals(MUSIC.name) ? MUSIC : SOUND;
+            for (AudioContentPlaybackType type : values()) {
+                if (type.name.equals(name)) {
+                    return type;
+                }
+            }
+            throw new IllegalArgumentException("Unknown AudioContentPlaybackType: " + name);
         }
     }
 }

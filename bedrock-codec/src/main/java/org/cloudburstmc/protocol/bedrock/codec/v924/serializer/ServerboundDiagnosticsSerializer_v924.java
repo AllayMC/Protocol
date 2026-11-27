@@ -21,7 +21,7 @@ public class ServerboundDiagnosticsSerializer_v924 extends ServerboundDiagnostic
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, ServerboundDiagnosticsPacket packet) {
         super.deserialize(buffer, helper, packet);
-        helper.readArray(buffer, packet.getMemoryCategoryValues(), this::readMemoryCategoryCounter);
+        helper.readArray(buffer, packet.getMemoryCategoryValues(), this::readMemoryCategoryCounter, 111);
     }
 
     protected void writeMemoryCategoryCounter(ByteBuf buffer, BedrockCodecHelper helper, MemoryCategoryCounter counter) {

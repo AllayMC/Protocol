@@ -306,6 +306,13 @@ public record BedrockPacketType(String name) {
      * @since v2225
      */
     public static final BedrockPacketType SET_PASSENGER_OF_BLOCK = new BedrockPacketType("SET_PASSENGER_OF_BLOCK");
+    public static final BedrockPacketType CHAT = new BedrockPacketType("CHAT");
+    public static final BedrockPacketType SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK = new BedrockPacketType("SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK");
+    public static final BedrockPacketType CLIENTBOUND_ONLINE_MUSIC_PLAYBACK_RESPONSE = new BedrockPacketType("CLIENTBOUND_ONLINE_MUSIC_PLAYBACK_RESPONSE");
+    public static final BedrockPacketType PLAYER_TOGGLE_ARMOR_VISIBILITY_REQUEST = new BedrockPacketType("PLAYER_TOGGLE_ARMOR_VISIBILITY_REQUEST");
+    public static final BedrockPacketType CLIENTBOUND_MUSIC_PLAYBACK_FAILURE = new BedrockPacketType("CLIENTBOUND_MUSIC_PLAYBACK_FAILURE");
+    public static final BedrockPacketType VIRTUAL_CONTAINER_OPEN = new BedrockPacketType("VIRTUAL_CONTAINER_OPEN");
+    public static final BedrockPacketType VIRTUAL_CONTAINER_CLOSE = new BedrockPacketType("VIRTUAL_CONTAINER_CLOSE");
 
     @Override
     public String toString() {
