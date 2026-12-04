@@ -1005,6 +1005,10 @@ public interface BedrockPacketHandler {
         return PacketSignal.UNHANDLED;
     }
 
+    default PacketSignal handle(SyncSkinPacket packet) {
+        return PacketSignal.UNHANDLED;
+    }
+
     default PacketSignal handle(SyncWorldClocksPacket packet) {
         return PacketSignal.UNHANDLED;
     }

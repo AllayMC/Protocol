@@ -104,7 +104,9 @@ This library supports multiple Bedrock protocol versions. The table below lists 
 |     Bedrock_v844     |     1.21.111 - 1.21.114     |
 |     Bedrock_v859     |     1.21.120 - 1.21.123     |
 |     Bedrock_v860     |          1.21.124           |
-|     Bedrock_v897     |     1.21.130 - 1.21.132     |
+| Bedrock_v860_NetEase |     1.21.124 (NetEase)      |
+|     Bedrock_v898     |     1.21.130 - 1.21.132     |
+| Bedrock_v898_NetEase |     1.21.130 (NetEase)      |
 |     Bedrock_v924     |       1.26.0 - 1.26.3       |
 |     Bedrock_v944     |           1.26.10           |
 |     Bedrock_v975     |           1.26.20           |

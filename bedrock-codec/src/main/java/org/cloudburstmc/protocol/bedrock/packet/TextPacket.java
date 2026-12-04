@@ -33,9 +33,11 @@ public class TextPacket implements BedrockPacket {
      */
     private String message;
     /**
-     * A list of parameters that should be filled into the message. These parameters are only
-     * written if the type of the packet is TextTypeTranslation, TextTypeTip, TextTypePopup or
-     * TextTypeJukeboxPopup.
+     * A list of parameters that should be filled into the message. These parameters are written
+     * for {@link Type#TRANSLATION}, {@link Type#POPUP}, and {@link Type#JUKEBOX_POPUP}. On NetEase
+     * codecs, parameters (up to 12 entries) are also carried for {@link Type#CHAT} prior to v898,
+     * and for {@link Type#CHAT}, {@link Type#WHISPER}, and {@link Type#ANNOUNCEMENT} from v898
+     * NetEase onward.
      */
     private List<String> parameters = new ObjectArrayList<>();
     /**
@@ -64,7 +66,10 @@ public class TextPacket implements BedrockPacket {
      */
     private String filteredMessage = "";
     /**
-     * Extra trailing text data used by the NetEase client for chat and popup messages.
+     * Extra trailing string used by the NetEase client for {@link Type#POPUP} messages.
+     *
+     * @since v630
+     * @deprecated since v898
      */
     @NetEaseOnly
     private String unknown = "";

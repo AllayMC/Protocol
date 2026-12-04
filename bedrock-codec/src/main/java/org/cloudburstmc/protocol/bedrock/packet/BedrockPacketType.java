@@ -259,6 +259,12 @@ public record BedrockPacketType(String name) {
     public static final BedrockPacketType NET_EASE_JSON = new BedrockPacketType("NET_EASE_JSON");
     public static final BedrockPacketType PY_RPC = new BedrockPacketType("PY_RPC");
     public static final BedrockPacketType STORE_BUY_SUCCESS = new BedrockPacketType("STORE_BUY_SUCCESS");
+    /**
+     * NetEase-only skin synchronization packet.
+     *
+     * @since v819
+     */
+    public static final BedrockPacketType SYNC_SKIN = new BedrockPacketType("SYNC_SKIN");
 
     /**
      * @since v2192

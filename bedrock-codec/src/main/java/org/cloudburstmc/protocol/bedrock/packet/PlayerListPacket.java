@@ -4,6 +4,7 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+import org.cloudburstmc.protocol.bedrock.annotation.NetEaseOnly;
 import org.cloudburstmc.protocol.bedrock.data.BuildPlatform;
 import org.cloudburstmc.protocol.bedrock.data.skin.SerializedSkin;
 
@@ -128,6 +129,47 @@ public class PlayerListPacket implements BedrockPacket {
          * @since v800
          */
         private Color color;
+        /**
+         * Whether this player uses NetEase VIP name formatting. Introduced on the NetEase wire
+         * format in 1.20.60 (v649) and serialized by NetEase codecs from v686 onward.
+         *
+         * @since v649
+         */
+        @NetEaseOnly
+        private boolean vipFormatName;
+        /**
+         * Whether this player uses NetEase custom name-tag formatting. Introduced on the NetEase
+         * wire format in 1.20.60 (v649) and serialized by NetEase codecs from v686 onward.
+         *
+         * @since v649
+         */
+        @NetEaseOnly
+        private boolean nameTagName;
+        /**
+         * NetEase skin bloom glow layer bytes. Defaults to an empty array when unused. Introduced
+         * on the NetEase wire format in 1.20.60 (v649) and serialized by NetEase codecs from v686
+         * onward.
+         *
+         * @since v649
+         */
+        @NetEaseOnly
+        private byte[] bloomData = new byte[0];
+        /**
+         * NetEase player growth level value. Introduced on the NetEase wire format in 1.20.60
+         * (v649) and serialized by NetEase codecs from v686 onward.
+         *
+         * @since v649
+         */
+        @NetEaseOnly
+        private int growthLevel;
+        /**
+         * Whether the NetEase user data screen is hidden for this player. Introduced on the
+         * NetEase wire format in 1.20.60 (v649) and serialized by NetEase codecs from v686 onward.
+         *
+         * @since v649
+         */
+        @NetEaseOnly
+        private boolean hideUserDataScreen;
     }
 
     @Override

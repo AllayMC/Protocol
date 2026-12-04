@@ -3,6 +3,7 @@ package org.cloudburstmc.protocol.bedrock.packet;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+import org.cloudburstmc.protocol.bedrock.annotation.NetEaseOnly;
 import org.cloudburstmc.protocol.bedrock.data.inventory.InventoryLayout;
 import org.cloudburstmc.protocol.bedrock.data.inventory.InventoryTabLeft;
 import org.cloudburstmc.protocol.bedrock.data.inventory.InventoryTabRight;
@@ -34,6 +35,15 @@ public class SetPlayerInventoryOptionsPacket implements BedrockPacket {
      * The layout used for the crafting portion of the inventory UI.
      */
     private InventoryLayout craftingLayout;
+    /**
+     * NetEase-only anonymous trailing unsigned VarInt present in v860 NetEase. Defaults to {@code 0}
+     * on encode and is omitted again from v898 NetEase onward.
+     *
+     * @since v860
+     * @deprecated since v898
+     */
+    @NetEaseOnly
+    private int trailingVarint;
 
     @Override
     public PacketSignal handle(BedrockPacketHandler handler) {

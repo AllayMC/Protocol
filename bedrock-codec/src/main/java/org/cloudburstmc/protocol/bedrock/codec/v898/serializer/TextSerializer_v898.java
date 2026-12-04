@@ -78,6 +78,7 @@ public class TextSerializer_v898 extends TextSerializer_v685 {
                     }
                 }
                 helper.writeString(buffer, text);
+                writeAuthorAndMessageExtra(buffer, helper, packet);
                 break;
             case TRANSLATION:
             case POPUP:
@@ -130,6 +131,7 @@ public class TextSerializer_v898 extends TextSerializer_v685 {
                 packet.setType(TextPacket.Type.values()[buffer.readUnsignedByte()]);
                 packet.setSourceName(helper.readString(buffer));
                 packet.setMessage(helper.readString(buffer));
+                readAuthorAndMessageExtra(buffer, helper, packet);
                 break;
             case 2: // MessageAndParams
                 for (int i = 0; i < 3; i++) {
@@ -151,5 +153,11 @@ public class TextSerializer_v898 extends TextSerializer_v685 {
         packet.setPlatformChatId(helper.readString(buffer));
         String filtered = helper.readOptional(buffer, "", (buf, codecHelper) -> codecHelper.readString(buf));
         packet.setFilteredMessage(filtered);
+    }
+
+    protected void writeAuthorAndMessageExtra(ByteBuf buffer, BedrockCodecHelper helper, TextPacket packet) {
+    }
+
+    protected void readAuthorAndMessageExtra(ByteBuf buffer, BedrockCodecHelper helper, TextPacket packet) {
     }
 }

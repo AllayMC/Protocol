@@ -37,10 +37,33 @@ public class ContainerOpenPacket implements BedrockPacket {
     private long uniqueEntityId = -1;
     /**
      * NetEase-only. When true, the client opens the container even when the backing block is not
-     * physically present. Appended at the end of the packet since {@code 1.21.120-netease}.
+     * physically present.
+     *
+     * @since v860
      */
     @NetEaseOnly
     private boolean ignoreBlock;
+    /**
+     * NetEase-only custom screen identifier appended after {@link #ignoreBlock}.
+     *
+     * @since v898
+     */
+    @NetEaseOnly
+    private String screenName = "";
+    /**
+     * NetEase-only custom container description appended after {@link #screenName}.
+     *
+     * @since v898
+     */
+    @NetEaseOnly
+    private String customDescription = "";
+    /**
+     * NetEase-only flag controlling whether items are dropped when the container closes.
+     *
+     * @since v898
+     */
+    @NetEaseOnly
+    private boolean closedDropItem;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

@@ -4,6 +4,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+import org.cloudburstmc.protocol.bedrock.annotation.NetEaseOnly;
 import org.cloudburstmc.protocol.bedrock.data.inventory.HandSlot;
 
 import java.util.HashMap;
@@ -54,6 +55,13 @@ public class AnimatePacket implements BedrockPacket {
      * @since v2225
      */
     private HandSlot hand = HandSlot.MAINHAND;
+    /**
+     * NetEase-only signed VarLong attack target actor unique ID appended to the packet.
+     *
+     * @since v898
+     */
+    @NetEaseOnly
+    private long attackId;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

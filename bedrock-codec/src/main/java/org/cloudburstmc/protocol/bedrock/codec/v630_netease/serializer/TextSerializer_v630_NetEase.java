@@ -7,14 +7,18 @@ import org.cloudburstmc.protocol.bedrock.packet.TextPacket;
 
 public class TextSerializer_v630_NetEase extends TextSerializer_v554 {
     public static final TextSerializer_v630_NetEase INSTANCE = new TextSerializer_v630_NetEase();
+    public static final int MAX_NETEASE_PARAMETERS = 12;
 
     @Override
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, TextPacket packet) {
         super.serialize(buffer, helper, packet);
 
         TextPacket.Type type = packet.getType();
-        if (type == TextPacket.Type.CHAT || type == TextPacket.Type.POPUP) {
-            helper.writeString(buffer, packet.getUnknown());
+        if (type == TextPacket.Type.CHAT) {
+            helper.writeArray(buffer, packet.getParameters(), helper::writeString);
+        } else if (type == TextPacket.Type.POPUP) {
+            String unknown = packet.getUnknown();
+            helper.writeString(buffer, unknown != null ? unknown : "");
         }
     }
 
@@ -23,7 +27,9 @@ public class TextSerializer_v630_NetEase extends TextSerializer_v554 {
         super.deserialize(buffer, helper, packet);
 
         TextPacket.Type type = packet.getType();
-        if (type == TextPacket.Type.CHAT || type == TextPacket.Type.POPUP) {
+        if (type == TextPacket.Type.CHAT) {
+            helper.readArray(buffer, packet.getParameters(), helper::readString, MAX_NETEASE_PARAMETERS);
+        } else if (type == TextPacket.Type.POPUP) {
             packet.setUnknown(helper.readString(buffer));
         }
     }

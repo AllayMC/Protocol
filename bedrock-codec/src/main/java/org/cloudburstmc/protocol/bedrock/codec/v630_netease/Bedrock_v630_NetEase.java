@@ -1,6 +1,7 @@
 package org.cloudburstmc.protocol.bedrock.codec.v630_netease;
 
 import org.cloudburstmc.protocol.bedrock.codec.BedrockCodec;
+import org.cloudburstmc.protocol.bedrock.codec.netease.serializer.CommandRequestSerializer_v567_NetEase;
 import org.cloudburstmc.protocol.bedrock.codec.netease.serializer.ConfirmSkinSerializer;
 import org.cloudburstmc.protocol.bedrock.codec.netease.serializer.NetEaseJsonSerializer;
 import org.cloudburstmc.protocol.bedrock.codec.netease.serializer.PlayerEnchantOptionsSerializer_v407_NetEase;
@@ -12,6 +13,7 @@ import org.cloudburstmc.protocol.bedrock.codec.v630_netease.serializer.PlayerAut
 import org.cloudburstmc.protocol.bedrock.codec.v630_netease.serializer.TextSerializer_v630_NetEase;
 import org.cloudburstmc.protocol.bedrock.data.PacketRecipient;
 import org.cloudburstmc.protocol.bedrock.data.inventory.ContainerSlotType;
+import org.cloudburstmc.protocol.bedrock.packet.CommandRequestPacket;
 import org.cloudburstmc.protocol.bedrock.packet.ConfirmSkinPacket;
 import org.cloudburstmc.protocol.bedrock.packet.NetEaseJsonPacket;
 import org.cloudburstmc.protocol.bedrock.packet.PlayerAuthInputPacket;
@@ -31,6 +33,7 @@ public class Bedrock_v630_NetEase extends Bedrock_v630 {
     public static final BedrockCodec CODEC = Bedrock_v630.CODEC.toBuilder()
             .raknetProtocolVersion(8)
             .helper(() -> new BedrockCodecHelper_v575(ENTITY_DATA, GAME_RULE_TYPES, ITEM_STACK_REQUEST_TYPES, CONTAINER_SLOT_TYPES, PLAYER_ABILITIES, TEXT_PROCESSING_ORIGINS))
+            .updateSerializer(CommandRequestPacket.class, CommandRequestSerializer_v567_NetEase.INSTANCE)
             .updateSerializer(PlayerAuthInputPacket.class, PlayerAuthInputSerializer_v630_NetEase.INSTANCE)
             .updateSerializer(TextPacket.class, TextSerializer_v630_NetEase.INSTANCE)
             .updateSerializer(PlayerEnchantOptionsPacket.class, PlayerEnchantOptionsSerializer_v407_NetEase.INSTANCE)

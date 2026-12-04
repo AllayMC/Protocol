@@ -3,6 +3,7 @@ package org.cloudburstmc.protocol.bedrock.packet;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+import org.cloudburstmc.protocol.bedrock.annotation.NetEaseOnly;
 import org.cloudburstmc.protocol.bedrock.data.command.CommandOriginData;
 
 /**
@@ -35,6 +36,13 @@ public class CommandRequestPacket implements BedrockPacket {
      * @since v567
      */
     private int version;
+    /**
+     * NetEase-only unlimited command flag. Encoded after {@link #version} on NetEase codecs prior
+     * to v898 (starting with v630 NetEase, the earliest NetEase codec in this library), and
+     * between {@link #internal} and {@link #version} from v898 NetEase onward.
+     */
+    @NetEaseOnly
+    private boolean unlimit;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {
