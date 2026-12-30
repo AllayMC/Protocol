@@ -544,8 +544,8 @@ public class BedrockCodecHelper_v2168 extends BedrockCodecHelper_v975 {
                 byteBuf.writeByte(((CraftResultsDeprecatedAction) action).timesCrafted());
                 break;
             case CRAFT_DISC_PRESS:
-                writeString(byteBuf, ((CraftReservedAction) action).reservedId());
-                byteBuf.writeByte(((CraftReservedAction) action).numCrafts());
+                writeString(byteBuf, ((ItemStackRequestCraftDiscPressAction) action).trackSoundEventId());
+                byteBuf.writeByte(((ItemStackRequestCraftDiscPressAction) action).numCrafts());
                 break;
             default:
                 throw new IllegalArgumentException("got " + action.getType());
@@ -1257,6 +1257,14 @@ public class BedrockCodecHelper_v2168 extends BedrockCodecHelper_v975 {
         } else {
             buffer.writeBoolean(false);
         }
+    }
+
+    protected static int parseSkinColor(String color) {
+        if (color == null || color.isBlank()) {
+            return 0;
+        }
+        String value = color.charAt(0) == '#' ? color.substring(1) : color;
+        return (int) Long.parseLong(value, 16);
     }
 
     @Override

@@ -4,7 +4,7 @@ import io.netty.buffer.ByteBuf;
 import org.cloudburstmc.protocol.bedrock.codec.BedrockCodecHelper;
 import org.cloudburstmc.protocol.bedrock.codec.BedrockPacketSerializer;
 import org.cloudburstmc.protocol.bedrock.packet.VirtualContainerOpenPacket;
-import org.cloudburstmc.protocol.common.util.VarInts;
+import org.cloudburstmc.protocol.bedrock.util.VarInts;
 
 public class VirtualContainerOpenSerializer_v2259 implements BedrockPacketSerializer<VirtualContainerOpenPacket> {
 
@@ -15,7 +15,7 @@ public class VirtualContainerOpenSerializer_v2259 implements BedrockPacketSerial
         buffer.writeByte(packet.getContainerId());
         VarInts.writeUnsignedLong(buffer, packet.getSessionId());
         helper.writeString(buffer, packet.getTitle());
-        helper.writeArray(buffer, packet.getSlots(), helper::writeNetworkItemStackDescriptor);
+        helper.writeArray(buffer, packet.getSlots(), helper::writeNetItemDescriptor);
     }
 
     @Override
@@ -23,6 +23,6 @@ public class VirtualContainerOpenSerializer_v2259 implements BedrockPacketSerial
         packet.setContainerId(buffer.readUnsignedByte());
         packet.setSessionId(VarInts.readUnsignedLong(buffer));
         packet.setTitle(helper.readString(buffer));
-        helper.readArray(buffer, packet.getSlots(), helper::readNetworkItemStackDescriptor);
+        helper.readArray(buffer, packet.getSlots(), helper::readNetItemDescriptor);
     }
 }

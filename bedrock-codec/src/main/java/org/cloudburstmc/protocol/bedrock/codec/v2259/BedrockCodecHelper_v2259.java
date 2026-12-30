@@ -1,7 +1,6 @@
 package org.cloudburstmc.protocol.bedrock.codec.v2259;
 
 import io.netty.buffer.ByteBuf;
-import org.cloudburstmc.protocol.bedrock.codec.BedrockCodecHelper;
 import org.cloudburstmc.protocol.bedrock.codec.EntityDataTypeMap;
 import org.cloudburstmc.protocol.bedrock.codec.v2225.BedrockCodecHelper_v2225;
 import org.cloudburstmc.protocol.bedrock.data.*;
@@ -9,7 +8,7 @@ import org.cloudburstmc.protocol.bedrock.data.inventory.ContainerSlotType;
 import org.cloudburstmc.protocol.bedrock.data.inventory.itemstack.request.TextProcessingEventOrigin;
 import org.cloudburstmc.protocol.bedrock.data.inventory.itemstack.request.action.ItemStackRequestActionType;
 import org.cloudburstmc.protocol.bedrock.data.skin.*;
-import org.cloudburstmc.protocol.common.util.TypeMap;
+import org.cloudburstmc.protocol.bedrock.util.TypeMap;
 
 public class BedrockCodecHelper_v2259 extends BedrockCodecHelper_v2225 {
 
@@ -22,8 +21,8 @@ public class BedrockCodecHelper_v2259 extends BedrockCodecHelper_v2225 {
     public void writePassengerOfBlockArguments(ByteBuf buf, PassengerOfBlockArguments passengerOfBlockArguments) {
         super.writePassengerOfBlockArguments(buf, passengerOfBlockArguments);
 
-        buf.writeLongLE(passengerOfBlockArguments.getBlockType());
-        writeUuid(buf, passengerOfBlockArguments.getPackId());
+        buf.writeLongLE(passengerOfBlockArguments.blockType());
+        writeUuid(buf, passengerOfBlockArguments.packId());
     }
 
     @Override

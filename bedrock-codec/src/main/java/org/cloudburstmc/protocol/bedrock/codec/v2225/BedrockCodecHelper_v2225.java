@@ -14,7 +14,6 @@ import org.cloudburstmc.protocol.bedrock.data.skin.*;
 import org.cloudburstmc.protocol.bedrock.util.TypeMap;
 import org.cloudburstmc.protocol.bedrock.util.VarInts;
 
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;

@@ -7,7 +7,7 @@ import org.cloudburstmc.protocol.bedrock.data.datastore.DataStoreChange;
 import org.cloudburstmc.protocol.bedrock.data.datastore.DataStoreRemoval;
 import org.cloudburstmc.protocol.bedrock.data.datastore.DataStoreUpdate;
 import org.cloudburstmc.protocol.bedrock.packet.ClientboundDataStorePacket;
-import org.cloudburstmc.protocol.common.util.VarInts;
+import org.cloudburstmc.protocol.bedrock.util.VarInts;
 
 public class ClientboundDataStoreSerializer_v2259 extends ClientboundDataStoreSerializer_v924 {
 
@@ -71,32 +71,31 @@ public class ClientboundDataStoreSerializer_v2259 extends ClientboundDataStoreSe
      */
     @Override
     protected void writeDataStoreChange(ByteBuf buffer, BedrockCodecHelper helper, Object value) {
-        if (value instanceof Number) {
-            VarInts.writeUnsignedInt(buffer, 0);
-            buffer.writeDoubleLE(((Number) value).doubleValue());
-        } else if (value instanceof Boolean) {
-            VarInts.writeUnsignedInt(buffer, 1);
-            buffer.writeBoolean((boolean) value);
-        } else if (value instanceof String) {
-            VarInts.writeUnsignedInt(buffer, 2);
-            helper.writeString(buffer, (String) value);
-        } else {
-            throw new IllegalStateException("Invalid data store value " + value);
+        switch (value) {
+            case Number number -> {
+                VarInts.writeUnsignedInt(buffer, 0);
+                buffer.writeDoubleLE(number.doubleValue());
+            }
+            case Boolean b -> {
+                VarInts.writeUnsignedInt(buffer, 1);
+                buffer.writeBoolean((boolean) value);
+            }
+            case String s -> {
+                VarInts.writeUnsignedInt(buffer, 2);
+                helper.writeString(buffer, s);
+            }
+            case null, default -> throw new IllegalStateException("Invalid data store value " + value);
         }
     }
 
     @Override
     protected Object readDataStoreChange(ByteBuf buffer, BedrockCodecHelper helper) {
         int type = VarInts.readUnsignedInt(buffer);
-        switch (type) {
-            case 0:
-                return buffer.readDoubleLE();
-            case 1:
-                return buffer.readBoolean();
-            case 2:
-                return helper.readString(buffer);
-            default:
-                throw new IllegalStateException("Invalid data store data type: " + type);
-        }
+        return switch (type) {
+            case 0 -> buffer.readDoubleLE();
+            case 1 -> buffer.readBoolean();
+            case 2 -> helper.readString(buffer);
+            default -> throw new IllegalStateException("Invalid data store data type: " + type);
+        };
     }
 }

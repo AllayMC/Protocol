@@ -5,7 +5,6 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.Value;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.cloudburstmc.protocol.common.PacketSignal;
 
 /**
  * Player chat signed by the Chat Service. The signed chat must be relayed unmodified, the formatting may be set freely.

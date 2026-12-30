@@ -4,7 +4,7 @@ import io.netty.buffer.ByteBuf;
 import org.cloudburstmc.protocol.bedrock.codec.BedrockCodecHelper;
 import org.cloudburstmc.protocol.bedrock.codec.v924.serializer.ServerboundDataStoreSerializer_v924;
 import org.cloudburstmc.protocol.bedrock.packet.ServerboundDataStorePacket;
-import org.cloudburstmc.protocol.common.util.VarInts;
+import org.cloudburstmc.protocol.bedrock.util.VarInts;
 
 public class ServerboundDataStoreSerializer_v2259 extends ServerboundDataStoreSerializer_v924 {
 

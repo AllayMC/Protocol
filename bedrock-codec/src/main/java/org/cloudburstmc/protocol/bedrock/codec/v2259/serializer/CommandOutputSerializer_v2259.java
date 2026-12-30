@@ -22,6 +22,6 @@ public class CommandOutputSerializer_v2259 extends CommandOutputSerializer_v898 
     public void writeMessage(ByteBuf buffer, BedrockCodecHelper helper, CommandOutputMessage outputMessage) {
         super.writeMessage(buffer, helper, outputMessage);
 
-        helper.writeOptionalNull(buffer, outputMessage.getRawMessage(), helper::writeString);
+        helper.writeOptionalNull(buffer, outputMessage.rawMessage(), helper::writeString);
     }
 }

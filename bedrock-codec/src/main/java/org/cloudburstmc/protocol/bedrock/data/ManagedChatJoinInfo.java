@@ -1,9 +1,5 @@
 package org.cloudburstmc.protocol.bedrock.data;
 
-import lombok.Value;
+public record ManagedChatJoinInfo(boolean managedChat) {
 
-@Value
-public class ManagedChatJoinInfo {
-
-    boolean managedChat;
 }

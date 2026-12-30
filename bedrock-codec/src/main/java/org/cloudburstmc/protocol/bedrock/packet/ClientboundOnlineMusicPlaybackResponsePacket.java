@@ -4,7 +4,6 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import org.cloudburstmc.protocol.bedrock.data.sound.MusicPlaybackState;
-import org.cloudburstmc.protocol.common.PacketSignal;
 
 /**
  * Provides online music playback information for a correlated request.
