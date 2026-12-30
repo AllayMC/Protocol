@@ -66,6 +66,10 @@ public class TextPacket implements BedrockPacket {
      */
     private String filteredMessage = "";
     /**
+     * @since v2259
+     */
+    private boolean queue;
+    /**
      * Extra trailing string used by the NetEase client for {@link Type#POPUP} messages.
      *
      * @since v630

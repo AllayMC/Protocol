@@ -25,6 +25,10 @@ public enum InputMode {
      */
     @Deprecated
     MOTION_CONTROLLER,
+    /**
+     * @since v2259
+     */
+    GAME_PAD_AND_MOUSE,
     COUNT;
 
     private static final InputMode[] VALUES = values();

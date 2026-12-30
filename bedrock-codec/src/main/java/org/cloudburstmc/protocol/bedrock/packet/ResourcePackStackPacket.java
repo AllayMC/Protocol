@@ -5,8 +5,11 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import org.cloudburstmc.protocol.bedrock.data.ExperimentData;
+import org.cloudburstmc.protocol.bedrock.data.editor.EditorPackType;
 
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Sent by the server to send the order in which resource packs and behavior packs should be applied
@@ -54,8 +57,14 @@ public class ResourcePackStackPacket implements BedrockPacket {
      * stack when connecting to an editor world.
      *
      * @since v671
+     * @deprecated since v2259
      */
     private boolean hasEditorPacks;
+
+    /**
+     * @since v2259
+     */
+    private final Set<EditorPackType> editorPackTypes = EnumSet.noneOf(EditorPackType.class);
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {
@@ -85,3 +94,4 @@ public class ResourcePackStackPacket implements BedrockPacket {
         }
     }
 }
+

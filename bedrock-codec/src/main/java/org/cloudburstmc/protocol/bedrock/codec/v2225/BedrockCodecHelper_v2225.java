@@ -14,7 +14,6 @@ import org.cloudburstmc.protocol.bedrock.data.skin.*;
 import org.cloudburstmc.protocol.bedrock.util.TypeMap;
 import org.cloudburstmc.protocol.bedrock.util.VarInts;
 
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -45,7 +44,8 @@ public class BedrockCodecHelper_v2225 extends BedrockCodecHelper_v2193 {
                 readVector3f(buf),
                 buf.readFloatLE(),
                 buf.readFloatLE(),
-                PassengerOfBlockArguments.EmoteType.values()[buf.readUnsignedByte()]
+                PassengerOfBlockArguments.EmoteType.values()[buf.readUnsignedByte()],
+                0, null
         );
     }
 

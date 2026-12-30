@@ -80,6 +80,10 @@ public class CommandBlockUpdatePacket implements BedrockPacket {
      * @since v776
      */
     private String filteredName;
+    /**
+     * @since v2259
+     */
+    private boolean lastOutputIsRawMessage;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

@@ -5,6 +5,7 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.math.vector.Vector3f;
+import org.cloudburstmc.protocol.bedrock.data.sound.SoundAttachOptions;
 
 /**
  * Sent by the server to play a sound to the client. Some of the sounds may only be started using
@@ -61,6 +62,16 @@ public class PlaySoundPacket implements BedrockPacket {
      */
     @Nullable
     private Float playbackPositionSeconds;
+    /**
+     * @since v2259
+     */
+    @Nullable
+    private Float startDelaySeconds;
+    /**
+     * @since v2259
+     */
+    @Nullable
+    private SoundAttachOptions soundAttachOptions;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

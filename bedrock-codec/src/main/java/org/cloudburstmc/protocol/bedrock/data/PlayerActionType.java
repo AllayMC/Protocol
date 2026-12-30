@@ -81,6 +81,6 @@ public enum PlayerActionType {
     /**
      * @since v2168
      */
-    INTERNAL_UPDATE,
+    SWAP_OFFHAND,
     COUNT
 }

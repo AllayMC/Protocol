@@ -1076,4 +1076,32 @@ public interface BedrockPacketHandler {
     default PacketSignal handle(SetPassengerOfBlockPacket packet) {
         return PacketSignal.UNHANDLED;
     }
+
+    default PacketSignal handle(ChatPacket packet) {
+        return PacketSignal.UNHANDLED;
+    }
+
+    default PacketSignal handle(ClientboundMusicPlaybackFailurePacket packet) {
+        return PacketSignal.UNHANDLED;
+    }
+
+    default PacketSignal handle(ClientboundOnlineMusicPlaybackResponsePacket packet) {
+        return PacketSignal.UNHANDLED;
+    }
+
+    default PacketSignal handle(PlayerToggleArmorVisibilityRequestPacket packet) {
+        return PacketSignal.UNHANDLED;
+    }
+
+    default PacketSignal handle(ServerboundRequestOnlineMusicPlaybackPacket packet) {
+        return PacketSignal.UNHANDLED;
+    }
+
+    default PacketSignal handle(VirtualContainerClosePacket packet) {
+        return PacketSignal.UNHANDLED;
+    }
+
+    default PacketSignal handle(VirtualContainerOpenPacket packet) {
+        return PacketSignal.UNHANDLED;
+    }
 }

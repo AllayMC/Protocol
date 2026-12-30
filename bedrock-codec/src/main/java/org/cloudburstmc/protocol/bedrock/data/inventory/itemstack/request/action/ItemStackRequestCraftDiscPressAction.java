@@ -5,14 +5,14 @@ package org.cloudburstmc.protocol.bedrock.data.inventory.itemstack.request.actio
  * A crafting request for the reserved action slot.
  * The action is registered in the item stack request type map from v2225.
  *
- * @param reservedId the reserved recipe identifier
+ * @param trackSoundEventId the reserved recipe identifier
  * @param numCrafts  the requested craft count
  * @since v2225
  */
-public record CraftReservedAction(String reservedId, int numCrafts) implements ItemStackRequestAction {
+public record ItemStackRequestCraftDiscPressAction(String trackSoundEventId, int numCrafts) implements ItemStackRequestAction {
 
     @Override
     public ItemStackRequestActionType getType() {
-        return ItemStackRequestActionType.RESERVED;
+        return ItemStackRequestActionType.CRAFT_DISC_PRESS;
     }
 }

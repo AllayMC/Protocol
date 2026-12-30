@@ -532,6 +532,12 @@ public class StartGamePacket implements BedrockPacket {
      * @since v2225
      */
     private EditorLevelMigrationVersion editorLevelMigrationVersion = EditorLevelMigrationVersion.LEGACY;
+    /**
+     * Whether this server routes chat through Mojang Managed Chat.
+     *
+     * @since v2259
+     */
+    private OptionalBoolean managedChatEnabled = OptionalBoolean.empty();
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

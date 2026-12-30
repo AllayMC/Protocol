@@ -3,7 +3,9 @@ package org.cloudburstmc.protocol.bedrock.packet;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.protocol.bedrock.data.GatheringsConfigurationJoinInfo;
+import org.cloudburstmc.protocol.bedrock.data.TransferPlayerUIOptions;
 
 /**
  * Sent by the server to transfer a player from the current server to another. Doing so will fully
@@ -32,7 +34,13 @@ public class TransferPacket implements BedrockPacket {
      *
      * @since v2168
      */
+    @Nullable
     private GatheringsConfigurationJoinInfo gatheringsConfigurationJoinInfo;
+    /**
+     * @since v2259
+     */
+    @Nullable
+    private TransferPlayerUIOptions transferPlayerUIOptions;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {
@@ -52,3 +60,4 @@ public class TransferPacket implements BedrockPacket {
         }
     }
 }
+

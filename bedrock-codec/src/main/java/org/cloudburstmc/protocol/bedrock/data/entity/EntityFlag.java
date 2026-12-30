@@ -205,4 +205,8 @@ public enum EntityFlag {
      * @since v2168
      */
     NOT_PICKABLE_FROM_INSIDE,
+    /**
+     * @since v2259
+     */
+    TODO_NAME_HIDE_ARMOR,
 }

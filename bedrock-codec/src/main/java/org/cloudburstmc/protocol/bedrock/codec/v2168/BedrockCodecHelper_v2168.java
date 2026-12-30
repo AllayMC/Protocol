@@ -41,6 +41,7 @@ import org.cloudburstmc.protocol.bedrock.util.VarInts;
 import org.cloudburstmc.protocol.bedrock.util.stream.LittleEndianByteBufInputStream;
 import org.cloudburstmc.protocol.bedrock.util.stream.LittleEndianByteBufOutputStream;
 
+import java.awt.Color;
 import java.io.IOException;
 import java.util.*;
 
@@ -542,9 +543,9 @@ public class BedrockCodecHelper_v2168 extends BedrockCodecHelper_v975 {
                 this.writeArray(byteBuf, ((CraftResultsDeprecatedAction) action).resultItems(), this::writeItemStackRequestNetworkItemInstanceDescriptor);
                 byteBuf.writeByte(((CraftResultsDeprecatedAction) action).timesCrafted());
                 break;
-            case RESERVED:
-                writeString(byteBuf, ((CraftReservedAction) action).reservedId());
-                byteBuf.writeByte(((CraftReservedAction) action).numCrafts());
+            case CRAFT_DISC_PRESS:
+                writeString(byteBuf, ((ItemStackRequestCraftDiscPressAction) action).trackSoundEventId());
+                byteBuf.writeByte(((ItemStackRequestCraftDiscPressAction) action).numCrafts());
                 break;
             default:
                 throw new IllegalArgumentException("got " + action.getType());
@@ -638,8 +639,8 @@ public class BedrockCodecHelper_v2168 extends BedrockCodecHelper_v975 {
                                 this.getEncodingSettings().maxCraftResults()),
                         byteBuf.readUnsignedByte()
                 );
-            case RESERVED:
-                return new CraftReservedAction(
+            case CRAFT_DISC_PRESS:
+                return new ItemStackRequestCraftDiscPressAction(
                         readString(byteBuf),
                         byteBuf.readUnsignedByte()
                 );
@@ -753,7 +754,7 @@ public class BedrockCodecHelper_v2168 extends BedrockCodecHelper_v975 {
         this.writeString(buffer, skin.getFullSkinId());
 
         buffer.writeByte("slim".equalsIgnoreCase(skin.getArmSize()) ? 0 : 1);
-        buffer.writeIntLE(parseSkinColor(skin.getSkinColor()));
+        buffer.writeIntLE(skin.getColor().getRGB());
 
         List<PersonaPieceData> pieces = skin.getPersonaPieces();
         VarInts.writeUnsignedInt(buffer, pieces.size());
@@ -875,7 +876,8 @@ public class BedrockCodecHelper_v2168 extends BedrockCodecHelper_v975 {
                 throw new UnsupportedOperationException("ItemDescriptorType");
         }
 
-        return new ItemDescriptorWithCount(descriptor, buffer.readUnsignedShortLE());
+        int count = buffer.readUnsignedShortLE();
+        return new ItemDescriptorWithCount(descriptor, count);
     }
 
     @Override
